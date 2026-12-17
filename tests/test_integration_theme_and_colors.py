@@ -74,14 +74,32 @@ class TestBlackAndWhiteTheme:
         assert any(hatches)
         assert len(set(hatches)) >= 2
 
-    def test_marker_marks_are_black(self, dataset):
+    def test_marker_hue_uses_distinct_grayscale_colors(self, dataset):
         ax = plot2d(plot='scatterplot', df=dataset, x='x', y='y', hue='category')
         assert len(ax.collections) > 0
-        for collection in ax.collections:
-            facecolors = collection.get_facecolor()
-            assert len(facecolors) > 0
-            for color in facecolors:
-                assert _is_gray(color)
+        facecolors = ax.collections[0].get_facecolor()
+        assert len(facecolors) > 0
+        for color in facecolors:
+            assert _is_gray(color)
+        grays = {round(float(color[0]), 3) for color in facecolors}
+        assert len(grays) == dataset['category'].nunique()
+
+        legend = ax.get_legend()
+        assert legend is not None
+        legend_grays = {round(float(_rgb(handle.get_color())[0]), 3)
+                        for handle in legend.legend_handles}
+        assert legend_grays == grays
+
+    def test_line_hue_uses_distinct_grayscale_colors(self, dataset):
+        ax = plot2d(plot='lineplot', df=dataset, x='x', y='y', hue='category')
+        groups = set(dataset['category'])
+        lines = [line for line in ax.lines if line.get_label() in groups]
+        assert len(lines) > 0
+        grays = set()
+        for line in lines:
+            assert _is_gray(line.get_color())
+            grays.add(round(float(_rgb(line.get_color())[0]), 3))
+        assert len(grays) == len(groups)
 
     def test_explicit_color_is_respected(self, dataset):
         ax = plot2d(plot='barplot', df=dataset, x='category', y='value', color='red')

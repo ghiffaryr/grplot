@@ -13,7 +13,7 @@ import grplot_seaborn as gs
 
 
 # grayscale color cycle used for data marks in black-and-white mode
-BW_COLORS = ['0.0', '0.25', '0.45', '0.65', '0.85']
+BW_COLORS = ['0.0', '0.35', '0.55', '0.7', '0.85']
 
 # hatch patterns used to differentiate hue levels / areas without color
 BW_HATCHES = ['///', '\\\\', '...', 'xxx', '+++']
@@ -232,13 +232,26 @@ def _bw_line(line):
         pass
 
 
-def _bw_collection(collection):
+def _bw_line_gray(line):
     try:
-        collection.set_facecolor('black')
+        red, green, blue = mpl.colors.to_rgb(line.get_color())
+        gray = 0.299 * red + 0.587 * green + 0.114 * blue
+        line.set_color((gray, gray, gray))
     except:
         pass
+
+
+def _bw_collection(collection):
     try:
-        collection.set_edgecolor('black')
+        facecolors = collection.get_facecolor()
+        grays = []
+        for color in facecolors:
+            red, green, blue = mpl.colors.to_rgb(color)
+            gray = 0.299 * red + 0.587 * green + 0.114 * blue
+            alpha = color[3] if len(color) > 3 else 1.0
+            grays.append((gray, gray, gray, alpha))
+        if grays:
+            collection.set_facecolor(grays)
     except:
         pass
 
@@ -394,7 +407,7 @@ def bw_artist_defaults(ax, plot, hue, color, palette, fill=True,
             _bw_line(line)
     elif plot in _LINE_PLOTS:
         for line in list(ax.get_lines())[lines_before:]:
-            _bw_line(line)
+            _bw_line_gray(line)
     elif plot in _MARKER_PLOTS:
         for collection in list(ax.collections)[collections_before:]:
             _bw_collection(collection)
