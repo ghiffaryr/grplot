@@ -133,14 +133,16 @@ class BubbleChart:
             circ = plt.Circle(
                 self.bubbles[i, :2], self.bubbles[i, 2], color=color[i])
             ax.add_patch(circ)
-            if value is not None:
-                va = "center" if label is None else "top"
+            if (value is not None) and (label is not None):
+                text = '{}\n{}'.format(label[i], value[i])
+                ax.text(*self.bubbles[i, :2], text,
+                        horizontalalignment='center', verticalalignment='center')
+            elif value is not None:
                 ax.text(*self.bubbles[i, :2], value[i],
-                        horizontalalignment='center', verticalalignment=va)
-            if label is not None:
-                va = "center" if value is None else "bottom"
+                        horizontalalignment='center', verticalalignment='center')
+            elif label is not None:
                 ax.text(*self.bubbles[i, :2], label[i],
-                        horizontalalignment='center', verticalalignment=va)
+                        horizontalalignment='center', verticalalignment='center')
 
 def plot(
     area,

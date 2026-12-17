@@ -1,6 +1,7 @@
 import numpy
 from grplot.hotfix.axislabel_fix import axislabel_fix
 from grplot.features.font.check_fontsize import check_fontsize
+from grplot.features.font.check_fontcolor import check_fontcolor
 from grplot.hotfix.histplot_legend_fix import histplot_legend_fix
 from grplot.features.lim.check_lim import check_lim
 from grplot.features.log.check_log import check_log
@@ -15,7 +16,8 @@ from grplot.features.add.label_add.check_label_add import check_label_add
 from grplot.features.label.check_label import check_label
 from grplot.features.title.check_title import check_title
 from grplot.features.font.font_def import font_def
-from grplot.features.legend.check_legend import check_legend
+from grplot.features.legend.check_legend import check_legend, dedupe_legend
+from grplot.theme import apply_bw_text_effects, sync_bw_legend
 from grplot.utils.arg_ax_type import arg_ax_type
 from grplot.utils.arg_plot_ax_type import arg_plot_ax_type
 
@@ -68,6 +70,12 @@ def setting(plot,
             text_fontsize,
             label_fontsize,
             title_fontsize,
+            fontcolor,
+            tick_fontcolor,
+            legend_fontcolor,
+            text_fontcolor,
+            label_fontcolor,
+            title_fontcolor,
             legend_loc):
     plot, legend_loc = map(arg_ax_type, (plot, legend_loc), numpy.hstack([axes]*2))
     if plot is None:
@@ -88,6 +96,17 @@ def setting(plot,
                                         label_fontsize=label_fontsize, 
                                         title_fontsize=title_fontsize, 
                                         axes=axes)
+        tick_fontcolor, \
+        legend_fontcolor, \
+        text_fontcolor, \
+        label_fontcolor, \
+        title_fontcolor = check_fontcolor(fontcolor=fontcolor,
+                                          tick_fontcolor=tick_fontcolor,
+                                          legend_fontcolor=legend_fontcolor,
+                                          text_fontcolor=text_fontcolor,
+                                          label_fontcolor=label_fontcolor,
+                                          title_fontcolor=title_fontcolor,
+                                          axes=axes)
         h, l = [], []
         for plot in plot_.split('+'):
                 hue, size = map(arg_plot_ax_type, (hue_, size_), numpy.hstack([plot]*2), numpy.hstack([axes]*2))
@@ -95,7 +114,8 @@ def setting(plot,
                                              ax=ax,
                                              hue=hue,
                                              size=size,
-                                             legend_fontsize=legend_fontsize)
+                                             legend_fontsize=legend_fontsize,
+                                             legend_fontcolor=legend_fontcolor)
                 h.extend(h_)
                 l.extend(l_)
         check_lim(ax=ax, 
@@ -184,6 +204,7 @@ def setting(plot,
                            xadd=xtick_add, 
                            yadd=ytick_add, 
                            text_fontsize=text_fontsize, 
+                           text_fontcolor=text_fontcolor,
                            xaxislabel=xaxislabel, 
                            yaxislabel=yaxislabel, 
                            axes=axes)
@@ -201,6 +222,7 @@ def setting(plot,
         check_title(ax=ax,
                     title=title,
                     title_fontsize=title_fontsize,
+                    title_fontcolor=title_fontcolor,
                     axes=axes)
         for plot in plot_.split('+'):
                 font_def(plot=plot, 
@@ -209,16 +231,41 @@ def setting(plot,
                          y=y, 
                          ax=ax, 
                          tick_fontsize=tick_fontsize, 
-                         label_fontsize=label_fontsize)
+                         label_fontsize=label_fontsize,
+                         tick_fontcolor=tick_fontcolor,
+                         label_fontcolor=label_fontcolor)
                 hue, size = map(arg_plot_ax_type, (hue_, size_), numpy.hstack([plot]*2), numpy.hstack([axes]*2))
                 check_legend(plot=plot, 
                              ax=ax, 
                              legend_fontsize=legend_fontsize, 
+                             legend_fontcolor=legend_fontcolor,
                              legend_loc=legend_loc, 
                              hue=hue, 
                              size=size, 
                              h=h, 
                              l=l)
+        if plot_ == 'stripplot+pointplot':
+            dedupe_legend(ax=ax, fontsize=legend_fontsize, loc=legend_loc, fontcolor=legend_fontcolor)
+        else:
+            pass
+        apply_bw_text_effects(ax, plot=plot_)
+        if plot_ == 'paretoplot':
+            siblings = []
+            for group in (ax.get_shared_x_axes().get_siblings(ax),
+                          ax.get_shared_y_axes().get_siblings(ax)):
+                for sibling in group:
+                    if sibling is not ax and not any(sibling is item for item in siblings):
+                        siblings.append(sibling)
+            for sibling in siblings:
+                if text_fontcolor is not None:
+                    for child in sibling.texts:
+                        child.set_color(text_fontcolor)
+                else:
+                    pass
+                apply_bw_text_effects(sibling, plot=plot_)
+        else:
+            pass
+        sync_bw_legend(ax)
     else:
         raise Exception('Unknown plot argument!')
     return ax

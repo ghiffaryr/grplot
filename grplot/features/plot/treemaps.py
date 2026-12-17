@@ -245,18 +245,19 @@ def plot(
         x, dy, width=dx, bottom=y, color=color, label=label, align="edge", **bar_kwargs
     )
 
-    if value is not None:
-        va = "center" if label is None else "top"
-
+    if (value is not None) and (label is not None):
+        for v, l, r in zip(value, label, rects):
+            x, y, dx, dy = r["x"], r["y"], r["dx"], r["dy"]
+            text = '{}\n{}'.format(l, v)
+            ax.text(x + dx / 2, y + dy / 2, text, va="center", ha="center", **text_kwargs)
+    elif value is not None:
         for v, r in zip(value, rects):
             x, y, dx, dy = r["x"], r["y"], r["dx"], r["dy"]
-            ax.text(x + dx / 2, y + dy / 2, v, va=va, ha="center", **text_kwargs)
-
-    if label is not None:
-        va = "center" if value is None else "bottom"
+            ax.text(x + dx / 2, y + dy / 2, v, va="center", ha="center", **text_kwargs)
+    elif label is not None:
         for l, r in zip(label, rects):
             x, y, dx, dy = r["x"], r["y"], r["dx"], r["dy"]
-            ax.text(x + dx / 2, y + dy / 2, l, va=va, ha="center", **text_kwargs)
+            ax.text(x + dx / 2, y + dy / 2, l, va="center", ha="center", **text_kwargs)
 
     ax.set_xlim(0, norm_x)
     ax.set_ylim(0, norm_y)

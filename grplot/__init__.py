@@ -4,6 +4,7 @@ _default_dpi = plt.rcParamsDefault.get('figure.dpi', None)
 if _default_dpi is not None and plt.rcParams['figure.dpi'] == _default_dpi:
     plt.rcParams['figure.dpi'] = 300
 import numpy
+from grplot.theme import install_default_theme, reset_theme, set_theme
 from grplot.features.filter.check_filter import check_filter
 from grplot.features.optimizer.optimizer_data import optimizer_data
 from grplot.features.pad.check_pad import check_pad
@@ -13,6 +14,13 @@ from grplot.setting import setting
 from grplot.utils.check_axes import check_axes
 from grplot.utils.check_pandas_index import check_pandas_index
 from grplot.utils.strtoarray import strtoarray
+
+
+# make black-and-white the zero-config default for publication-ready figures
+install_default_theme()
+
+
+__all__ = ['plot2d', 'set_theme', 'reset_theme']
 
 
 __version__ = '1.0.7'
@@ -37,6 +45,12 @@ def plot2d(plot, # default general value
            text_fontsize=None, 
            label_fontsize=None, 
            title_fontsize=None, 
+           fontcolor=None,
+           tick_fontcolor=None,
+           legend_fontcolor=None,
+           text_fontcolor=None,
+           label_fontcolor=None,
+           title_fontcolor=None,
            sep=',', 
            xsep=None, 
            ysep=None, 
@@ -297,6 +311,12 @@ def plot2d(plot, # default general value
                 text_fontsize=text_fontsize,
                 label_fontsize=label_fontsize,
                 title_fontsize=title_fontsize,
+                fontcolor=fontcolor,
+                tick_fontcolor=tick_fontcolor,
+                legend_fontcolor=legend_fontcolor,
+                text_fontcolor=text_fontcolor,
+                label_fontcolor=label_fontcolor,
+                title_fontcolor=title_fontcolor,
                 legend_loc=legend_loc)        
     # single plot, y axis
     elif (x is None) and (type(y) == str):
@@ -363,6 +383,12 @@ def plot2d(plot, # default general value
                 text_fontsize=text_fontsize,
                 label_fontsize=label_fontsize,
                 title_fontsize=title_fontsize,
+                fontcolor=fontcolor,
+                tick_fontcolor=tick_fontcolor,
+                legend_fontcolor=legend_fontcolor,
+                text_fontcolor=text_fontcolor,
+                label_fontcolor=label_fontcolor,
+                title_fontcolor=title_fontcolor,
                 legend_loc=legend_loc)        
     # single plot, x and y axis
     elif (type(x) == str) and (type(y) == str):
@@ -429,6 +455,12 @@ def plot2d(plot, # default general value
                 text_fontsize=text_fontsize,
                 label_fontsize=label_fontsize,
                 title_fontsize=title_fontsize,
+                fontcolor=fontcolor,
+                tick_fontcolor=tick_fontcolor,
+                legend_fontcolor=legend_fontcolor,
+                text_fontcolor=text_fontcolor,
+                label_fontcolor=label_fontcolor,
+                title_fontcolor=title_fontcolor,
                 legend_loc=legend_loc)    
     # multi axes plot, x axis
     elif (type(x) in [list, numpy.ndarray]) and (y is None):
@@ -502,6 +534,12 @@ def plot2d(plot, # default general value
                         text_fontsize=text_fontsize,
                         label_fontsize=label_fontsize,
                         title_fontsize=title_fontsize,
+                        fontcolor=fontcolor,
+                        tick_fontcolor=tick_fontcolor,
+                        legend_fontcolor=legend_fontcolor,
+                        text_fontcolor=text_fontcolor,
+                        label_fontcolor=label_fontcolor,
+                        title_fontcolor=title_fontcolor,
                         legend_loc=legend_loc)
                 flag += 1
         # multi axes plot, 2D, x axis
@@ -575,6 +613,12 @@ def plot2d(plot, # default general value
                             text_fontsize=text_fontsize,
                             label_fontsize=label_fontsize,
                             title_fontsize=title_fontsize,
+                            fontcolor=fontcolor,
+                            tick_fontcolor=tick_fontcolor,
+                            legend_fontcolor=legend_fontcolor,
+                            text_fontcolor=text_fontcolor,
+                            label_fontcolor=label_fontcolor,
+                            title_fontcolor=title_fontcolor,
                             legend_loc=legend_loc)
                     flag += 1
     # multi axes plot, y axis
@@ -649,6 +693,12 @@ def plot2d(plot, # default general value
                         text_fontsize=text_fontsize,
                         label_fontsize=label_fontsize,
                         title_fontsize=title_fontsize,
+                        fontcolor=fontcolor,
+                        tick_fontcolor=tick_fontcolor,
+                        legend_fontcolor=legend_fontcolor,
+                        text_fontcolor=text_fontcolor,
+                        label_fontcolor=label_fontcolor,
+                        title_fontcolor=title_fontcolor,
                         legend_loc=legend_loc)
                 flag += 1
         # multi axes plot, 2D, y axis
@@ -722,6 +772,12 @@ def plot2d(plot, # default general value
                             text_fontsize=text_fontsize,
                             label_fontsize=label_fontsize,
                             title_fontsize=title_fontsize,
+                            fontcolor=fontcolor,
+                            tick_fontcolor=tick_fontcolor,
+                            legend_fontcolor=legend_fontcolor,
+                            text_fontcolor=text_fontcolor,
+                            label_fontcolor=label_fontcolor,
+                            title_fontcolor=title_fontcolor,
                             legend_loc=legend_loc)
                     flag += 1
     # multi axes plot, (x string and y list-array axis) or (x list-array and y string axis) or (x list-array and y list-array axis)
@@ -797,6 +853,12 @@ def plot2d(plot, # default general value
                         text_fontsize=text_fontsize,
                         label_fontsize=label_fontsize,
                         title_fontsize=title_fontsize,
+                        fontcolor=fontcolor,
+                        tick_fontcolor=tick_fontcolor,
+                        legend_fontcolor=legend_fontcolor,
+                        text_fontcolor=text_fontcolor,
+                        label_fontcolor=label_fontcolor,
+                        title_fontcolor=title_fontcolor,
                         legend_loc=legend_loc)
                 flag += 1
         # multi axes plot, 2D, x list and y list axis
@@ -869,6 +931,12 @@ def plot2d(plot, # default general value
                             text_fontsize=text_fontsize,
                             label_fontsize=label_fontsize,
                             title_fontsize=title_fontsize,
+                            fontcolor=fontcolor,
+                            tick_fontcolor=tick_fontcolor,
+                            legend_fontcolor=legend_fontcolor,
+                            text_fontcolor=text_fontcolor,
+                            label_fontcolor=label_fontcolor,
+                            title_fontcolor=title_fontcolor,
                             legend_loc=legend_loc)
                     flag += 1
     else:

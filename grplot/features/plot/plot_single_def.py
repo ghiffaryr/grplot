@@ -4,7 +4,25 @@ from matplotlib.ticker import PercentFormatter
 from pandas.api.types import is_numeric_dtype, is_object_dtype, is_categorical_dtype, is_string_dtype
 from grplot.features.plot.packedbubbles import plot as pb
 from grplot.features.plot.treemaps import plot as tms
+from grplot.theme import bw_artist_defaults, bw_pointplot_styles, is_bw
 from grplot.utils.first_valid_index import first_valid_index
+
+
+def _hue_level_count(data, hue, hue_order):
+    if hue_order is not None:
+        try:
+            return len(hue_order)
+        except:
+            return None
+    try:
+        values = numpy.asarray(data[hue])
+    except:
+        return None
+    try:
+        unique = numpy.unique(values)
+    except:
+        return None
+    return len([value for value in unique if str(value) != 'nan'])
 
 
 def plot_single_def(plot,
@@ -143,7 +161,12 @@ def plot_single_def(plot,
                     flier_kws,
                     density_norm,
                     inner_kws, 
-                    text):
+                    text,
+                    plot_group=None):
+    containers_before = len(getattr(ax, 'containers', []) or [])
+    patches_before = len(ax.patches)
+    lines_before = len(ax.get_lines())
+    collections_before = len(ax.collections)
     # relational plot family
     if plot == 'scatterplot':
         if x is not None or y is not None:
@@ -1004,6 +1027,18 @@ def plot_single_def(plot,
                 n_boot = 1000
             else:
                 pass
+            if is_bw() and hue is not None:
+                markers_bw, linestyles_bw = bw_pointplot_styles(_hue_level_count(data, hue, hue_order))
+                if markers is None:
+                    markers = markers_bw
+                else:
+                    pass
+                if linestyles is None:
+                    linestyles = linestyles_bw
+                else:
+                    pass
+            else:
+                pass
             if markers is None:
                 markers = 'o'
             else:
@@ -1026,6 +1061,16 @@ def plot_single_def(plot,
                 pass
             if legend is None:
                 legend = 'auto'
+            else:
+                pass
+            pointplot_alpha = 0.5
+            pointplot_kws = {}
+            if is_bw() and plot_group == 'stripplot+pointplot':
+                pointplot_alpha = 1.0
+                pointplot_kws = {'markersize':11,
+                                 'markeredgewidth':1.5,
+                                 'markerfacecolor':'white',
+                                 'markeredgecolor':'black'}
             else:
                 pass
             # plot            
@@ -1054,8 +1099,9 @@ def plot_single_def(plot,
                             legend=legend, 
                             err_kws=err_kws, 
                             ax=ax,
-                            alpha=0.5,
-                            zorder=zorder)
+                            alpha=pointplot_alpha,
+                            zorder=zorder,
+                            **pointplot_kws)
         else:
             raise Exception('Define axis label!')
     elif plot == 'barplot':
@@ -1543,4 +1589,9 @@ def plot_single_def(plot,
             raise Exception('Define axis label!')
     else:
         raise Exception('Unsupported plot!')
+    ax = bw_artist_defaults(ax, plot, hue, color, palette, fill=fill,
+                            containers_before=containers_before,
+                            patches_before=patches_before,
+                            lines_before=lines_before,
+                            collections_before=collections_before)
     return ax

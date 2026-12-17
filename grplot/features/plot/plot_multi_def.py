@@ -1,5 +1,6 @@
 import numpy
 from grplot.features.plot.plot_single_def import plot_single_def
+from grplot.theme import is_bw
 from grplot.utils.arg_ax_type import arg_ax_type
 from grplot.utils.arg_plot_ax_type import arg_plot_ax_type
 
@@ -175,7 +176,7 @@ def plot_multi_def(plot,
                     size = 4
                 else:
                     pass
-                if color is None:
+                if color is None and not is_bw():
                     color = '.2'
                 else:
                     pass
@@ -189,7 +190,7 @@ def plot_multi_def(plot,
             pass
         if plot_ == 'violinplot+stripplot':
             if plot == 'stripplot':
-                if color is None:
+                if color is None and not is_bw():
                     color = '.2'
                 else:
                     pass
@@ -214,7 +215,7 @@ def plot_multi_def(plot,
                     size = 4
                 else:
                     pass
-                if color is None:
+                if color is None and not is_bw():
                     color = '.2'
                 else:
                     pass
@@ -228,7 +229,7 @@ def plot_multi_def(plot,
             pass
         if plot_ == 'violinplot+swarmplot':
             if plot == 'swarmplot':
-                if color is None:
+                if color is None and not is_bw():
                     color = '.2'
                 else:
                     pass
@@ -246,7 +247,17 @@ def plot_multi_def(plot,
                 else:
                     pass
                 if alpha is None:
-                    alpha = .25
+                    if is_bw():
+                        alpha = .15
+                    else:
+                        alpha = .25
+                else:
+                    pass
+                if size is None:
+                    if is_bw():
+                        size = 4
+                    else:
+                        pass
                 else:
                     pass
             else:
@@ -274,11 +285,11 @@ def plot_multi_def(plot,
                     linestyles = "none"
                 else:
                     pass
-                if palette is None:
+                if palette is None and not is_bw():
                     palette = 'dark'
                 else:
                     pass
-                if markers is None:
+                if markers is None and not is_bw():
                     markers = 'd' 
                 else:
                     pass
@@ -423,5 +434,6 @@ def plot_multi_def(plot,
                         flier_kws=flier_kws, 
                         density_norm=density_norm, 
                         inner_kws=inner_kws, 
-                        text=text)
+                        text=text,
+                        plot_group=plot_)
     return ax

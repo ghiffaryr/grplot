@@ -6,7 +6,7 @@ from grplot.features.sep.text_sep.text_sep_type import text_sep_type
 from grplot.utils.first_valid_index import first_valid_index
 
 
-def text_def(plot, df, ax, ci, errorbar, hue, multiple, axis, text, sep, add, text_fontsize, naxislabel, axislabel, axes):
+def text_def(plot, df, ax, ci, errorbar, hue, multiple, axis, text, sep, add, text_fontsize, naxislabel, axislabel, axes, text_fontcolor=None):
     if plot in ['histplot', 'barplot', 'countplot', 'paretoplot']:
         # check ci or errorbar
         if (ci is not None) or (errorbar is not None) or (multiple == 'fill') or ((hue is not None) and (multiple == 'stack')):
@@ -471,11 +471,22 @@ def text_def(plot, df, ax, ci, errorbar, hue, multiple, axis, text, sep, add, te
         pass
     if (plot in ['treemapsplot', 'packedbubblesplot']) and (text == True):
         for child in ax.get_children():
-            if isinstance(child, matplotlib.text.Text) and (child.get_text().isdigit() == True):
-                num = int(child.get_text())
-                text_sep = text_sep_type(plot=plot, df=df, num=num, sep=sep, axislabel=naxislabel, axes=axes)
-                text_add = text_add_type(plot=plot, num=text_sep, add=add, axislabel=naxislabel, axes=axes)
-                child.set_text(f'{text_add}')
+            if isinstance(child, matplotlib.text.Text):
+                lines = child.get_text().split('\n')
+                new_lines = []
+                changed = False
+                for line in lines:
+                    stripped = line.strip()
+                    if (stripped.isdigit() == True):
+                        num = int(stripped)
+                        text_sep = text_sep_type(plot=plot, df=df, num=num, sep=sep, axislabel=naxislabel, axes=axes)
+                        text_add = text_add_type(plot=plot, num=text_sep, add=add, axislabel=naxislabel, axes=axes)
+                        new_lines.append(f'{text_add}')
+                        changed = True
+                    else:
+                        new_lines.append(line)
+                if changed:
+                    child.set_text('\n'.join(new_lines))
             else:
                 pass
             if isinstance(child, matplotlib.text.Text) and (text_fontsize is not None):
@@ -485,6 +496,15 @@ def text_def(plot, df, ax, ci, errorbar, hue, multiple, axis, text, sep, add, te
                     raise Exception('Unknown text fontsize argument!')
             else:
                 pass
+    else:
+        pass
+    # text font color
+    if text_fontcolor is not None:
+        try:
+            for child in ax.texts:
+                child.set_color(text_fontcolor)
+        except:
+            raise Exception('Unknown text fontcolor argument!')
     else:
         pass
     return ax
