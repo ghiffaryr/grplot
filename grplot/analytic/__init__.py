@@ -6,6 +6,7 @@ from matplotlib import pyplot as plt
 from grplot.features.optimizer.optimizer_analytic import optimizer_analytic
 from grplot.features.saveas.check_saveas import check_saveas
 from grplot.features.sep.statdesc_sep.statdesc_sep_def import statdesc_sep_def
+from grplot.theme import is_bw
 from IPython.display import display
 
 
@@ -79,7 +80,15 @@ def cohort(df,
             title_fontsize = fontsize
         else:
             pass
-        gs.heatmap(user_retention.T, mask=user_retention.T.isnull(), annot=True,  annot_kws={"size":text_fontsize}, fmt='.2f', cmap='RdYlGn', xticklabels=list(range(0, len(user_retention))), vmin=0, vmax=100, ax=ax)
+        bw = is_bw()
+        cmap = 'Greys' if bw else 'RdYlGn'
+        heatmap_kws = {}
+        if bw:
+            heatmap_kws = {'linewidths':0.5, 'linecolor':'black'}
+        gs.heatmap(user_retention.T, mask=user_retention.T.isnull(), annot=True,  annot_kws={"size":text_fontsize}, fmt='.2f', cmap=cmap, xticklabels=list(range(0, len(user_retention))), vmin=0, vmax=100, ax=ax, **heatmap_kws)
+        if bw:
+            heatmap_cmap = ax.collections[0].get_cmap()
+            heatmap_norm = ax.collections[0].norm
         # fontsize
         ax.set_title(label="Monthly Retention Rate", fontsize=title_fontsize)
         ax.set_xlabel('Cohort Period', fontsize=label_fontsize)
@@ -87,6 +96,8 @@ def cohort(df,
         ax.tick_params(axis='both', labelsize=tick_fontsize)
         cbar = ax.collections[0].colorbar
         cbar.ax.tick_params(labelsize=legend_fontsize)
+        if bw:
+            cbar.outline.set_edgecolor('black')
         # rot
         for label in ax.get_yticklabels():
             label.set_rotation(0)
@@ -103,6 +114,10 @@ def cohort(df,
         for child in ax.get_children():
             if isinstance(child, matplotlib.text.Text) and (child.get_text().replace('.', '', 1).isdigit() == True):
                 num = float(child.get_text())
+                if bw:
+                    red, green, blue, _ = heatmap_cmap(heatmap_norm(num))
+                    luminance = 0.299 * red + 0.587 * green + 0.114 * blue
+                    child.set_color('white' if luminance < 0.5 else 'black')
                 num = statdesc_sep_def(num, sep)
                 child.set_text(num + '%')
             else:
