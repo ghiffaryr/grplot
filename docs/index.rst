@@ -39,8 +39,6 @@ grplot
    from grplot import plot2d
    import grplot_seaborn as gs
 
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
-
    tips = gs.load_dataset('tips')
    ax = plot2d(plot={'[1,1]': 'histplot', '[1,2]': 'ecdfplot',
                      '[2,1]': 'treemapsplot', '[2,2]': 'pieplot',

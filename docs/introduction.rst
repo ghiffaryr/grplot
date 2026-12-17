@@ -258,7 +258,7 @@ Easily layer text and statistical descriptions over your data.
 Styling, Typography & Drawing Order
 -----------------------------------
 
-Control the aesthetic elements of the plot. All font parameters belong to the Axes level.
+Control the aesthetic elements of the plot. All font size and color parameters belong to the Axes level.
 
 .. list-table::
    :header-rows: 1
@@ -276,6 +276,14 @@ Control the aesthetic elements of the plot. All font parameters belong to the Ax
      - numeric
      - ``fontsize``
      - Specific sizing for: tick, legend, text, label, or title.
+   * - ``fontcolor``
+     - color
+     - ``None``
+     - Base font color. Acts as the fallback for all text.
+   * - ``*_fontcolor``
+     - color
+     - ``fontcolor``
+     - Specific coloring for: tick, legend, text, label, or title.
    * - ``legend_loc``
      - str
      - ``'best'``

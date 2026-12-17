@@ -60,7 +60,6 @@ Visualize proportional data as a pie chart.
 
    from grplot import plot2d
    import grplot_seaborn as gs
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
 
    tips = gs.load_dataset('tips')
    ax = plot2d(plot='pieplot',

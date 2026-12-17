@@ -17,8 +17,6 @@ use ``'[i]'`` notation (single-row figures).
    import grplot_seaborn as gs
    import pandas as pd
 
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
-
    flights = gs.load_dataset('flights')
    flights['month'] = flights['month'].cat.codes + 1
    flights['date'] = pd.to_datetime(flights[['year', 'month']].assign(DAY=1))
@@ -54,8 +52,6 @@ use ``'[i,j]'`` notation.
 
    from grplot import plot2d
    import grplot_seaborn as gs
-
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
 
    tips = gs.load_dataset('tips')
    ax = plot2d(plot={'[1,1]': 'histplot',

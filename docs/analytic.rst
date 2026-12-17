@@ -30,15 +30,16 @@ DataFrame containing a customer ID, a signup date, and a last-active date.
    If ``True``, display the intermediate cohort pivot table (cohort group ×
    cohort period) alongside the heatmap.
 
+The heatmap follows the active grplot theme and is rendered in black and white
+by default. Call ``grplot.set_theme('default')`` before plotting to restore the
+previous color scheme.
+
 .. rubric:: Example
 
 .. code-block:: python
 
    from grplot.analytic import cohort
-   import grplot_seaborn as gs
    import pandas as pd
-
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
 
    df = pd.read_csv('https://github.com/ghiffaryr/grplot_data/raw/main/retail_raw_reduced.csv',
                     parse_dates=['order_date'])

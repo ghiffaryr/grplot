@@ -66,7 +66,6 @@ Draw a categorical scatter plot using jitter.
 
    from grplot import plot2d
    import grplot_seaborn as gs
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
 
    tips = gs.load_dataset('tips')
    ax = plot2d(plot='stripplot',
@@ -89,8 +88,6 @@ Draw a categorical scatter plot using jitter.
 
    from grplot import plot2d
    import grplot_seaborn as gs
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
-
 
    tips = gs.load_dataset('tips')
    ax = plot2d(plot='boxplot+stripplot', 
@@ -113,8 +110,6 @@ Draw a categorical scatter plot using jitter.
 
    from grplot import plot2d
    import grplot_seaborn as gs
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
-
 
    tips = gs.load_dataset('tips')
    ax = plot2d(plot='violinplot+stripplot', 

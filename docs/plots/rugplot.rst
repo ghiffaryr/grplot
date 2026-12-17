@@ -43,7 +43,6 @@ Commonly combined with ``kdeplot``.
 
    from grplot import plot2d
    import grplot_seaborn as gs
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
 
    tips = gs.load_dataset('tips')
    ax = plot2d(plot='kdeplot+rugplot',
@@ -65,8 +64,6 @@ Commonly combined with ``kdeplot``.
 
    from grplot import plot2d
    import grplot_seaborn as gs
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
-
 
    tips = gs.load_dataset('tips')
    ax = plot2d(plot='scatterplot+rugplot', 

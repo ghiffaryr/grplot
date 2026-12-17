@@ -75,7 +75,6 @@ Show point estimates and confidence intervals using scatter plot glyphs.
 
    from grplot import plot2d
    import grplot_seaborn as gs
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
 
    tips = gs.load_dataset('tips')
    ax = plot2d(plot='pointplot',
@@ -99,8 +98,6 @@ Show point estimates and confidence intervals using scatter plot glyphs.
    from grplot import plot2d
    import grplot_seaborn as gs
    import pandas as pd
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
-
 
    iris = gs.load_dataset('iris')
    iris = pd.melt(iris, 'species', var_name='measurement')

@@ -35,4 +35,51 @@ As major updates of seaborn are released, grplot ships with ``grplot_seaborn``, 
 .. code-block:: python
 
    import grplot_seaborn as gs
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
+
+   tips = gs.load_dataset('tips')
+
+The active plot theme is controlled through ``grplot.set_theme`` and
+``grplot.reset_theme``.
+
+Black-and-White Theme
+---------------------
+
+grplot uses a black-and-white theme by default. If a Matplotlib or Seaborn
+theme is configured before importing grplot, those settings are preserved;
+call ``grplot.set_theme('bw')`` to apply the black-and-white theme explicitly.
+
+The theme can be changed globally with ``set_theme`` and restored with
+``reset_theme``. ``set_theme`` accepts ``'bw'``, ``'default'``, or a dictionary
+of Matplotlib rcParams.
+
+.. code-block:: python
+
+   import grplot
+
+   grplot.set_theme('bw')
+   grplot.set_theme('default')
+   grplot.reset_theme()
+
+Font Colors
+-----------
+
+Font colors are configured globally with ``fontcolor`` and overridden per
+element with ``tick_fontcolor``, ``label_fontcolor``, ``title_fontcolor``,
+``legend_fontcolor``, and ``text_fontcolor``.
+
+.. code-block:: python
+
+   ax = plot2d(
+       plot='barplot',
+       df=df,
+       x='group',
+       y='value',
+       fontcolor='black',
+       title_fontcolor='black',
+   )
+
+The same arguments accept per-axes dictionaries for multi-panel figures:
+
+.. code-block:: python
+
+   ax = plot2d(..., tick_fontcolor={'[1]': 'black', '[2]': '0.4'})

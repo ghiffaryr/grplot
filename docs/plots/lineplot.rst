@@ -90,7 +90,6 @@ Draw a line plot with possibility of several semantic groupings.
 
    from grplot import plot2d
    import grplot_seaborn as gs
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
 
    flights = gs.load_dataset('flights')
    may_flights = flights.query("month == 'May'")
@@ -113,8 +112,6 @@ Draw a line plot with possibility of several semantic groupings.
 
    from grplot import plot2d
    import grplot_seaborn as gs
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
-
 
    flights = gs.load_dataset('flights')
    ax = plot2d(plot='lineplot', 

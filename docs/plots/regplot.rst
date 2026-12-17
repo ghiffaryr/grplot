@@ -87,7 +87,6 @@ Plot data and a linear regression model fit.
 
    from grplot import plot2d
    import grplot_seaborn as gs
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
 
    tips = gs.load_dataset('tips')
    ax = plot2d(plot='regplot',
@@ -110,8 +109,6 @@ Plot data and a linear regression model fit.
    from grplot import plot2d
    import grplot_seaborn as gs
    import numpy as np
-   gs.set_theme(context='notebook', style='darkgrid', palette='deep')
-
 
    tips = gs.load_dataset('tips')
    ax = plot2d(plot='regplot', 
