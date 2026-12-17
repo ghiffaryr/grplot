@@ -12,8 +12,8 @@ sys.path.insert(0, os.path.abspath(".."))
 project = "grplot"
 copyright = "2022-2026, Ghiffary Rifqialdi"
 author = "Ghiffary Rifqialdi"
-release = "1.0.6"
-version = "1.0.6"
+release = "1.0.8"
+version = "1.0.8"
 
 # -- General configuration ---------------------------------------------------
 extensions = [

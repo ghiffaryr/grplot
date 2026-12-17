@@ -23,7 +23,7 @@ install_default_theme()
 __all__ = ['plot2d', 'set_theme', 'reset_theme']
 
 
-__version__ = '1.0.7'
+__version__ = '1.0.8'
 
 
 def plot2d(plot, # default general value
@@ -220,10 +220,10 @@ def plot2d(plot, # default general value
     by ghiffary rifqialdi
     based on numpy, scipy, matplotlib, seaborn, squarify, pandas, and ipython
     
-    version = '1.0.7'
+    version = '1.0.8'
 
     release date
-    20/03/2026
+    09/12/2026
     -----------------------------------------------
 
     documentation is available at https://github.com/ghiffaryr/grplot
