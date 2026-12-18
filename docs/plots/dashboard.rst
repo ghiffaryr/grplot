@@ -83,8 +83,6 @@ use ``'[i,j]'`` notation.
                       '[2,2]': 'Pie of day',
                       '[3,1]': 'Pareto total_bill vs day',
                       '[3,2]': 'Box day vs total_bill'},
-               alpha={'[1,1]': 0.75, '[3,1]': 0.75},
-               alpha2={'[3,1]': 0.75},
                kde=True)
 
 .. image:: ../_static/plots/dashboard_2d.png

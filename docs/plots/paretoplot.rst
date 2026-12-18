@@ -105,8 +105,6 @@ Draw a combination of barplot and cumulative percentage line plot (80/20 analysi
                sep='.c',
                ytick_add='Rp(_)',
                ytext='h+i',
-               alpha=0.75,
-               alpha2=0.75,
                title='Pareto total_bill vs day')
 
 .. image:: ../_static/plots/paretoplot.png

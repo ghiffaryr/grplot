@@ -98,6 +98,7 @@ Draw a categorical scatter plot using jitter.
                sep='.c',
                xstatdesc='boxplot',     
                xtick_add='Rp(_)', 
+               alpha={'stripplot': 0.5},
                title='Box-Strip day vs total_bill')
 
 .. image:: ../_static/plots/stripplot_ex2.png

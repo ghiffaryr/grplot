@@ -115,8 +115,7 @@ Draw a box plot to show distributions with respect to categories.
                hue={'histplot':'sex'},
                xstatdesc='boxplot',
                legend_loc='lower right',
-               title='sex vs total_bill',
-               alpha={'histplot':0.75})
+               title='sex vs total_bill')
 
 .. image:: ../_static/plots/boxplot_ex2.png
    :alt: sex vs total_bill

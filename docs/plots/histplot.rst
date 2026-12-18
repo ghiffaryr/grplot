@@ -116,7 +116,6 @@ Plot univariate or bivariate histograms to show distributions of datasets.
                statdesc={'total_bill': 'general'},
                xtick_add='Rp(_)',
                title='Histogram Count vs total_bill',
-               alpha=0.75,
                kde=True)
 
 .. image:: ../_static/plots/histplot.png
@@ -142,8 +141,7 @@ Plot univariate or bivariate histograms to show distributions of datasets.
                ytext='h', 
                title='Histogram Count vs total_bill', 
                multiple='stack',
-               kde=True, 
-               alpha=0.75)
+               kde=True)
 
 .. image:: ../_static/plots/histplot_ex2.png
    :alt: Histogram Count vs total_bill
